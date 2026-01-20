@@ -1,0 +1,97 @@
+{
+  "name": "surgeon-cli",
+  "version": "0.1.0",
+  "description": "A powerful CLI tool for analyzing, cleaning, and maintaining JavaScript/TypeScript codebases",
+  "type": "module",
+  "bin": {
+    "surgeon": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./analyzers": {
+      "types": "./dist/analyzers/index.d.ts",
+      "import": "./dist/analyzers/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli/index.ts",
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "rebuild": "npm run clean && npm run build",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run rebuild && npm test"
+  },
+  "keywords": [
+    "cli",
+    "codebase",
+    "analyzer",
+    "dead-code",
+    "unused-code",
+    "dependencies",
+    "refactoring",
+    "typescript",
+    "javascript",
+    "linter",
+    "static-analysis",
+    "code-quality",
+    "complexity",
+    "security",
+    "accessibility",
+    "a11y",
+    "monorepo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/surgeon-cli/surgeon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/surgeon-cli/surgeon/issues"
+  },
+  "homepage": "https://github.com/surgeon-cli/surgeon#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@types/inquirer": "^9.0.9",
+    "chalk": "^5.3.0",
+    "chokidar": "^5.0.0",
+    "commander": "^12.1.0",
+    "fast-glob": "^3.3.2",
+    "inquirer": "^13.3.2",
+    "ora": "^8.0.1",
+    "prompts": "^2.4.2",
+    "ts-morph": "^23.0.0",
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/node": "^20.14.0",
+    "@types/prompts": "^2.4.9",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.2",
+    "tsx": "^4.15.6",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}
